@@ -2,7 +2,7 @@
 
 Install the CLI from repository root after cloning:
 
-python -m pip install .
+python -m pip install -e .
 
 then run the game with:
 
