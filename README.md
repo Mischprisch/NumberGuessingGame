@@ -9,4 +9,7 @@ then run the game with:
 game start
 
 and view your high score with:
+
 game high-score
+
+https://roadmap.sh/projects/number-guessing-game
