@@ -31,10 +31,16 @@ def choose_difficulty():
             print("Enter a number between 1-3")
             choose_difficulty()
 
+
 def game(choice):
     a = datetime.now().replace(hour=0,microsecond=0)
     number = random.randint(1,100)
-    digit_clue = (random.choice(str(number)))
+    random_digit = (random.choice(str(number)))
+    digit_clue = f"\nOne of the digits is a {random_digit}"
+    number_range_negative = random.choice([number-5,number-4,number-3,number-2])
+    number_range_positive = random.choice([number+2,number+3,number+4,number+5])
+    range_clue = f"The number is between {number_range_negative} and {number_range_positive}"
+    hints = [digit_clue,range_clue]
     if choice == "1":
         chances = 10
     elif choice == "2":
@@ -54,7 +60,16 @@ def game(choice):
             if chances == 1:
                 hint = input("Want a hint? ")
                 if hint == "yes":
-                    print(f"\nOne of the digits is a {digit_clue}")
+                    random_hint = random.choice(hints)
+                    if random_hint == range_clue:
+                        print(f"\n{random_hint}")
+                        continue
+                    else:
+                        print(f"\n{random_hint}")
+                elif hint == "no":
+                    pass
+                else:
+                    print("yes or no")
                     pass
             if guess < 1 or guess > 100:
                 print("Number is between 1 and 100 you silly goose")
@@ -63,7 +78,7 @@ def game(choice):
                 continue
             if guess < number:
                 print(f"The number is greater than {guess}.")
-            if guess > number:
+            elif guess > number:
                 print(f"The number is less than {guess}.")
             elif guess == number:
                 b = datetime.now().replace(hour=0,microsecond=0)
@@ -118,9 +133,11 @@ commands = parser.add_subparsers(dest="command",required=True)
 start_game = commands.add_parser("start")
 
 args = parser.parse_args()
+
 def main():
     if args.command == "start":
         start()
+
 
 if __name__ == "__main__":
     main()
