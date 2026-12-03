@@ -34,7 +34,6 @@ def choose_difficulty():
 def game(choice):
     a = datetime.now().replace(hour=0,microsecond=0)
     number = random.randint(1,100)
-    print(number)
     digit_clue = (random.choice(str(number)))
     if choice == "1":
         chances = 10
