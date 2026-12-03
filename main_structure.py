@@ -180,16 +180,16 @@ def high_score():
               f"Hard_mode: {hhs} {hard_guesses}")
 
 
-parser = argparse.ArgumentParser(prog="number guessing game")
-
-commands = parser.add_subparsers(dest="command",required=True)
-
-commands.add_parser("start")
-commands.add_parser("high-score")
-
-args = parser.parse_args()
-
 def main():
+    parser = argparse.ArgumentParser(prog="number guessing game")
+
+    commands = parser.add_subparsers(dest="command",required=True)
+
+    commands.add_parser("start")
+    commands.add_parser("high-score")
+
+    args = parser.parse_args()
+
     if args.command == "start":
         start()
     elif args.command == "high-score":

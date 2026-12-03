@@ -2,11 +2,11 @@
 
 Install the CLI from repository root after cloning:
 
-python -m pip install -e .
+python -m pip install .
 
 then run the game with:
 
-NumberGuessingGame start
+game start
 
 and view your high score with:
-NumberGuessingGame high-score
+game high-score
