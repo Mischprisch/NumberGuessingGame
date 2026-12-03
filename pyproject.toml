@@ -1,0 +1,10 @@
+[project]
+name = "NumberGuessingGame"
+version = "0.1.0"
+description = "A CLI number guessing game"
+
+[project-scripts]
+game = "main_structure:main"
+
+[tool.setuptools]
+py-modules = ["main_structure"]

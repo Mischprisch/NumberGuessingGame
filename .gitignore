@@ -2,5 +2,5 @@
 !.gitignore
 !main_structure.py
 !README.md
-
-
+!fewest_guesses.json
+!pyproject.toml
